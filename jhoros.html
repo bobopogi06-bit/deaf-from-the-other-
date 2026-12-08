@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101622" />
+    <title>deaf Video call</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Sidekick home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>deaf</span>
+        </a>
+        <div class="secure-label"><span class="secure-dot"></span> Peer-to-peer</div>
+      </header>
+
+      <section class="workspace" aria-label="Video call">
+        <div class="call-column">
+          <div class="heading-row">
+            <div>
+              <p class="eyebrow">YOUR SPACE</p>
+              <h1>Make time for a face-to-face.</h1>
+              <p class="subtitle">A simple, private video call. No account needed.</p>
+            </div>
+            <div class="call-status" id="callStatus" role="status">
+              <span class="status-dot"></span><span id="statusText">Ready when you are</span>
+            </div>
+          </div>
+
+          <div class="video-grid">
+            <section class="video-card remote-card" aria-label="Guest video">
+              <video id="remoteVideo" autoplay playsinline></video>
+              <div class="video-placeholder" id="remotePlaceholder">
+                <span class="avatar avatar-remote">?</span>
+                <span class="placeholder-title">Your guest will appear here</span>
+                <span class="placeholder-copy">Start a call or join with an invite code</span>
+              </div>
+              <span class="video-label"><span class="label-dot"></span> Guest</span>
+            </section>
+            <section class="video-card local-card" aria-label="Your camera preview">
+              <video id="localVideo" autoplay muted playsinline></video>
+              <div class="video-placeholder local-placeholder" id="localPlaceholder">
+                <span class="avatar avatar-local">Y</span>
+                <span class="placeholder-title">Camera preview</span>
+                <span class="placeholder-copy">Your video stays off until you start</span>
+              </div>
+              <span class="video-label"><span class="label-dot"></span> You</span>
+            </section>
+          </div>
+
+          <div class="controls-row">
+            <div class="media-controls">
+              <button class="control-button" id="micButton" type="button" disabled aria-label="Mute microphone">
+                <span class="control-icon" id="micIcon" aria-hidden="true">♫</span>
+                <span id="micLabel">Mute</span>
+              </button>
+              <button class="control-button" id="cameraButton" type="button" disabled aria-label="Turn camera off">
+                <span class="control-icon" aria-hidden="true">◉</span>
+                <span id="cameraLabel">Camera</span>
+              </button>
+            </div>
+            <button class="end-button" id="endCallButton" type="button" disabled>
+              <span aria-hidden="true">×</span> End call
+            </button>
+          </div>
+          <p class="notice" id="permissionNotice" role="status">Your browser will ask for camera and microphone access when you start or join.</p>
+
+          <section class="connect-panel" aria-labelledby="connectTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">GET CONNECTED</p>
+                <h2 id="connectTitle">Invite someone, or join them</h2>
+              </div>
+              <span class="step-tag">Manual setup</span>
+            </div>
+            <div class="connect-columns">
+              <div class="connect-option">
+                <div class="option-title"><span class="number">1</span><h3>Start a call</h3></div>
+                <p>Create an invite code, then send it to your guest.</p>
+                <button class="primary-button" id="startCallButton" type="button">Start a call <span aria-hidden="true">↗</span></button>
+                <label class="field-label" for="offerCode">Your invite code</label>
+                <div class="code-field">
+                  <textarea id="offerCode" rows="3" placeholder="Your invite code will appear here" spellcheck="false" aria-label="Your invite code" readonly></textarea>
+                  <button class="copy-button" id="copyOfferButton" type="button" disabled>Copy</button>
+                </div>
+                <label class="field-label" for="answerCode">Guest's answer code</label>
+                <textarea class="code-input" id="answerCode" rows="3" placeholder="Paste the answer code from your guest" spellcheck="false"></textarea>
+                <button class="secondary-button" id="connectButton" type="button" disabled>Connect guest</button>
+              </div>
+
+              <div class="connect-option join-option">
+                <div class="option-title"><span class="number">2</span><h3>Join a call</h3></div>
+                <p>Paste the invite code you received from the caller.</p>
+                <label class="field-label" for="joinCode">Caller’s invite code</label>
+                <textarea class="code-input" id="joinCode" rows="4" placeholder="Paste the invite code here" spellcheck="false"></textarea>
+                <button class="secondary-button" id="joinCallButton" type="button">Join call</button>
+                <label class="field-label" for="joinAnswerCode">Your answer code</label>
+                <div class="code-field">
+                  <textarea id="joinAnswerCode" rows="3" placeholder="Your answer code will appear here" spellcheck="false" aria-label="Your answer code" readonly></textarea>
+                  <button class="copy-button" id="copyAnswerButton" type="button" disabled>Copy</button>
+                </div>
+                <p class="helper-text">Send your answer code back to the caller to finish connecting.</p>
+              </div>
+            </div>
+            <p class="connection-note"><span aria-hidden="true">ⓘ</span> Exchange codes in a private message. This page does not use a signaling server; both people need this page open to connect.</p>
+          </section>
+        </div>
+
+        <aside class="chat-panel" aria-label="Call chat">
+          <div class="chat-heading">
+            <div class="chat-icon" aria-hidden="true">▤</div>
+            <div><h2>Messages</h2><p>Chat during your call</p></div>
+            <span class="chat-live" id="chatStatus">OFFLINE</span>
+          </div>
+          <div class="messages" id="messages" aria-live="polite" aria-label="Chat messages">
+            <div class="chat-empty" id="chatEmpty">
+              <span class="chat-empty-icon" aria-hidden="true">↗</span>
+              <strong>Your conversation starts here</strong>
+              <span>Messages are sent directly between you and your guest.</span>
+            </div>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <label class="visually-hidden" for="chatInput">Type a message</label>
+            <input id="chatInput" type="text" placeholder="Connect to start chatting" autocomplete="off" disabled />
+            <button type="submit" id="sendButton" disabled aria-label="Send message">↑</button>
+          </form>
+          <p class="chat-footnote">Direct, peer-to-peer chat</p>
+        </aside>
+      </section>
+      <footer>For the best experience, allow camera and microphone access.</footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
